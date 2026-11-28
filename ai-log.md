@@ -32,3 +32,13 @@ I tested the search feature in the browser and confirmed that it works using the
 
 ## 7. E3 progress – 21 November 2026
 I added an adoption enquiry form to the contact page. I used JavaScript to validate the form, display error messages and save enquiries in the browser using localStorage. I also added an Adoption Help popover that opens and closes with a real button. I tested the form and popover, including keyboard operation.
+
+## 8. E3 corrections – 28 November 2026**
+
+I corrected the contact form after reviewing the teacher's feedback. I added `aria-describedby` to all four form fields to connect them to their error messages. I checked that empty fields display clear error messages and that invalid email addresses are rejected.
+
+I also updated the Adoption Help popover to use the HTML Popover API. I tested that it opens with the button and closes using the Escape key.
+
+I added CSS styling to make the error messages easier to see. I tested the form and popover in the browser and confirmed that they work correctly.
+
+**AI assistance:** I used ChatGPT for guidance on understanding the feedback, correcting the code and testing the features. I made the changes in my own project and tested them myself.

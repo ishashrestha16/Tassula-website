@@ -115,15 +115,14 @@ if (enquiryForm) {
         }
     });
 }
-// ADOPTION HELP POPOVER
-const helpButton = document.querySelector("#help-button");
+// CLOSE ADOPTION HELP POPOVER WITH ESCAPE
 const adoptionHelp = document.querySelector("#adoption-help");
 
-if (helpButton && adoptionHelp) {
-    helpButton.addEventListener("click", function () {
-        const isOpen = helpButton.getAttribute("aria-expanded") === "true";
-
-        helpButton.setAttribute("aria-expanded", String(!isOpen));
-        adoptionHelp.hidden = isOpen;
+if (adoptionHelp) {
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" &&
+            adoptionHelp.matches(":popover-open")) {
+            adoptionHelp.hidePopover();
+        }
     });
 }

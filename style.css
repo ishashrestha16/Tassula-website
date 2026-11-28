@@ -252,3 +252,9 @@ header {
         grid-area: footer;
     }
 }
+.error-message {
+    color: #b00020;
+    font-weight: bold;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
