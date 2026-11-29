@@ -42,3 +42,20 @@ I also updated the Adoption Help popover to use the HTML Popover API. I tested t
 I added CSS styling to make the error messages easier to see. I tested the form and popover in the browser and confirmed that they work correctly.
 
 **AI assistance:** I used ChatGPT for guidance on understanding the feedback, correcting the code and testing the features. I made the changes in my own project and tested them myself.
+
+## 9. E4 progress – 29 November 2026
+
+I updated the `listing.html` and `script.js` files to fetch live data from the Course API for Customer 5 (Tassula ry). I replaced the hardcoded HTML animal cards with dynamic JavaScript rendering.
+
+I implemented the following E4 features:
+- A `fetch()` call using `async/await` to load the list of animals from `/items?customer=5`.
+- A retry loop that waits for the `Retry-After` header if the server returns a 429 error.
+- A loading state, an empty state, and an error message to handle different API responses.
+- Sanna's change request: calculating the difference between the arrival date (`arrived`) and today to show "Waiting for X days" on each animal card.
+- A "Show more" button that uses the API's cursor to load the next page of animals.
+- Accessible rendering using `textContent` (to prevent XSS), `aria-busy` on the list while loading, and `alt` text on images.
+- Filtering out adopted animals so they disappear from the list, as requested in the brief.
+
+I also connected my E3 search filter to the newly loaded live data, so the search bar still works correctly when the animals are loaded from the API. When I type "cat" or "dog", the list updates immediately and shows the correct count.
+
+**AI assistance:** I used ChatGPT to understand the event loop, write the 429 retry logic, calculate the waiting days, and safely render the API data without null errors or broken images. I tested the page in my browser and confirmed that the loading, error, search, and "waiting days" features work correctly.

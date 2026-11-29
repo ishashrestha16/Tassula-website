@@ -258,3 +258,19 @@ header {
     margin-top: 4px;
     margin-bottom: 12px;
 }
+/* E4 API Image styling */
+.animal-card {
+    border: 2px solid var(--surface);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.animal-card img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}

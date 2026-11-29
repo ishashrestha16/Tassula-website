@@ -23,41 +23,24 @@
 </nav>
 
 <main>
-
     <p>Meet our lovely animals waiting for a new home.</p>
     
     <h2>Find your new companion</h2>
 
+    <div id="customer-info"></div>
+
     <label for="animal-search">Search animals by name or type:</label>
-    <input
-        type="search"
-        id="animal-search"
-        placeholder="For example, cat or Julie"
-    >
+    <input type="search" id="animal-search" placeholder="For example, cat or Julie">
 
-    <p id="result-count" aria-live="polite">
-        Showing 3 of 3 animals.
-    </p>
+    <div id="status-message" role="status"></div>
 
-    <section id="animal-list" aria-label="Available animals">
+    <p id="result-count" aria-live="polite"></p>
 
-        <article class="animal-card">
-            <h3>Julie - Cat</h3>
-            <p>Julie is a sweetheart, who loves playing and cuddling. Can be stubborn at times but very affectionate.</p>
-        </article>
+    <!-- Empty section for JS to fill -->
+    <section id="animal-list" aria-label="Available animals"></section>
 
-        <article class="animal-card">
-            <h3>Max - Dog</h3>
-            <p>Max is a goofball who loves attention and playtime. He is very friendly and great with children.</p>
-        </article>
-
-        <article class="animal-card">
-            <h3>Snowball - Rabbit</h3>
-            <p>Snowball is a not so gentle soft fur ball who loves carrots and has a soft spot for quiet company.</p>
-        </article>
-
-    </section>
-
+    <button id="next-button" style="display: none;">Show more animals</button>
+    
     <p id="no-results" hidden>No animals match your search.</p>
 </main>
 
