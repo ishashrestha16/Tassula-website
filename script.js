@@ -16,23 +16,26 @@ if (document.getElementById('animal-list')) {
     const resultCount = document.querySelector('#result-count');
     const noResults = document.querySelector('#no-results');
 
-    let allLoadedAnimals = []; // Keep track of data for the E3 filter
-    let nextCursor = null;     // Keep track of the API's bookmark
-    const LIMIT = 6;           // Load 6 at a time so we can test the button
+    let allLoadedAnimals = []; 
+    let nextCursor = null;     
+    const LIMIT = 6;           
 
-    // 1. Fetch Customer Details
+    // 1. Fetch Customer Details (Safe from missing data)
     async function loadCustomer() {
         try {
             const res = await fetch(`${API_BASE}/customer?customer=${MY_CUSTOMER_NUMBER}`);
             if (!res.ok) throw new Error("Failed");
             const data = await res.json();
-            customerInfo.textContent = `${data.company ?? "Tassula ry"} - ${data.town ?? "Seinäjoki"}`;
+            
+            const company = data.company ? data.company : "Tassula ry";
+            const town = data.town ? data.town : "Seinäjoki";
+            customerInfo.textContent = `${company} - ${town}`;
         } catch (error) {
-            customerInfo.textContent = "Could not load shelter info.";
+            customerInfo.textContent = "Tassula ry - Seinäjoki";
         }
     }
 
-    // 2. Fetch Animals (E4 Logic: Loading, 429, Error, Pagination)
+    // 2. Fetch Animals 
     async function loadAnimals(url, retries = 3) {
         statusElement.textContent = "Loading animals...";
         listElement.setAttribute('aria-busy', 'true');
@@ -62,31 +65,26 @@ if (document.getElementById('animal-list')) {
             if (availableAnimals.length === 0 && allLoadedAnimals.length === 0) {
                 statusElement.textContent = "All our animals have found homes!";
                 listElement.innerHTML = "";
-                nextButton.style.display = 'none';
+                nextButton.hidden = true; // FIXED: Use hidden instead of style.display
                 return;
             }
 
             statusElement.textContent = ""; 
             
-            // Save animals to our array
             allLoadedAnimals = allLoadedAnimals.concat(availableAnimals);
-            
-            // Save the next cursor for the button
             nextCursor = data.next;
 
-            // Render and apply E3 filter
             applyFilterAndRender();
 
-            // Pagination Logic (Using the API's cursor)
+            // Pagination Logic
             if (nextCursor) {
-                nextButton.style.display = 'block';
+                nextButton.hidden = false; // FIXED: Use hidden instead of style.display
                 nextButton.onclick = () => {
-                    // Fetch the next batch using the cursor the API gave us
                     const nextUrl = `${API_BASE}/items?customer=${MY_CUSTOMER_NUMBER}&limit=${LIMIT}&cursor=${nextCursor}`;
                     loadAnimals(nextUrl);
                 };
             } else {
-                nextButton.style.display = 'none'; // No more animals!
+                nextButton.hidden = true; // FIXED: Use hidden instead of style.display
             }
 
         } catch (error) {
@@ -101,46 +99,49 @@ if (document.getElementById('animal-list')) {
         const searchTerm = searchInput.value.toLowerCase().trim();
         listElement.innerHTML = ""; 
 
-        // Filter the loaded data based on the search box
         const filteredAnimals = allLoadedAnimals.filter(animal => {
             const name = (animal.name ?? "").toLowerCase();
             const species = (animal.species ?? "").toLowerCase();
             return name.includes(searchTerm) || species.includes(searchTerm);
         });
 
-        // Update E3 result count
         resultCount.textContent = `Showing ${filteredAnimals.length} of ${allLoadedAnimals.length} animals.`;
         noResults.hidden = filteredAnimals.length !== 0;
 
-        // Render E4 items safely
         filteredAnimals.forEach(animal => {
             const article = document.createElement('article');
             article.className = 'animal-card';
             
-            const name = animal.name ?? "Unknown Animal";
-            const story = animal.story ?? "No story yet.";
+            const name = animal.name || "Unknown Animal";
+            const story = animal.story || "No story yet.";
+            const kind = animal.kind || animal.species || "Animal";
             
-            // Sanna's Date Request (waiting days)
+            // 🚨 FIXED: Prevent "Waiting for NaN days"
             let waitingText = "";
             if (animal.arrived) {
                 const arrival = new Date(animal.arrived + 'T12:00');
-                const today = new Date();
-                const diffDays = Math.ceil(Math.abs(today - arrival) / (1000 * 60 * 60 * 24));
-                waitingText = ` (Waiting for ${diffDays} days)`;
+                
+                if (!isNaN(arrival.getTime())) { // Check if valid date
+                    const today = new Date();
+                    const diffDays = Math.ceil(Math.abs(today - arrival) / (1000 * 60 * 60 * 24));
+                    
+                    if (!isNaN(diffDays)) { // Check if valid number
+                        waitingText = ` (Waiting for ${diffDays} days)`;
+                    }
+                }
             }
 
-            // Safe Image
-            if (animal.image) {
+            // 🚨 FIXED: Prevent broken images
+            if (animal.image && typeof animal.image === 'string' && animal.image.trim() !== "") {
                 const img = document.createElement('img');
                 img.src = animal.image;
                 img.alt = `Photo of ${name}`;
-                img.onerror = () => img.style.display = 'none'; 
+                img.onerror = () => { img.style.display = 'none'; }; 
                 article.appendChild(img);
             }
 
             const title = document.createElement('h3');
-            // Looks like: "Pörrö (guinea pig) (Waiting for 43 days)"
-            title.textContent = `${name} (${animal.kind ?? animal.species}) ${waitingText}`;
+            title.textContent = `${name} (${kind}) ${waitingText}`;
             
             const desc = document.createElement('p');
             desc.textContent = story;
@@ -151,10 +152,8 @@ if (document.getElementById('animal-list')) {
         });
     }
 
-    // Listen for typing in the search box
     searchInput.addEventListener('input', applyFilterAndRender);
 
-    // Start E4 (Initial load with limit, no cursor yet)
     loadCustomer();
     loadAnimals(`${API_BASE}/items?customer=${MY_CUSTOMER_NUMBER}&limit=${LIMIT}`);
 }

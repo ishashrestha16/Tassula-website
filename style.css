@@ -274,3 +274,7 @@ header {
     border-radius: 8px;
     margin-bottom: 1rem;
 }
+/* Hide the next button by default (replaces inline style) */
+#next-button[hidden] {
+    display: none;
+}
