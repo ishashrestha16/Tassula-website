@@ -65,7 +65,7 @@ if (document.getElementById('animal-list')) {
             if (availableAnimals.length === 0 && allLoadedAnimals.length === 0) {
                 statusElement.textContent = "All our animals have found homes!";
                 listElement.innerHTML = "";
-                nextButton.hidden = true; // FIXED: Use hidden instead of style.display
+                nextButton.hidden = true;
                 return;
             }
 
@@ -78,13 +78,13 @@ if (document.getElementById('animal-list')) {
 
             // Pagination Logic
             if (nextCursor) {
-                nextButton.hidden = false; // FIXED: Use hidden instead of style.display
+                nextButton.hidden = false;
                 nextButton.onclick = () => {
                     const nextUrl = `${API_BASE}/items?customer=${MY_CUSTOMER_NUMBER}&limit=${LIMIT}&cursor=${nextCursor}`;
                     loadAnimals(nextUrl);
                 };
             } else {
-                nextButton.hidden = true; // FIXED: Use hidden instead of style.display
+                nextButton.hidden = true;
             }
 
         } catch (error) {
@@ -99,10 +99,12 @@ if (document.getElementById('animal-list')) {
         const searchTerm = searchInput.value.toLowerCase().trim();
         listElement.innerHTML = ""; 
 
+        // Filter the loaded data based on the search box
         const filteredAnimals = allLoadedAnimals.filter(animal => {
             const name = (animal.name ?? "").toLowerCase();
             const species = (animal.species ?? "").toLowerCase();
-            return name.includes(searchTerm) || species.includes(searchTerm);
+            const kind = (animal.kind ?? "").toLowerCase(); // ADDED: Search by kind (e.g., guinea pig)
+            return name.includes(searchTerm) || species.includes(searchTerm) || kind.includes(searchTerm);
         });
 
         resultCount.textContent = `Showing ${filteredAnimals.length} of ${allLoadedAnimals.length} animals.`;
@@ -116,22 +118,22 @@ if (document.getElementById('animal-list')) {
             const story = animal.story || "No story yet.";
             const kind = animal.kind || animal.species || "Animal";
             
-            // 🚨 FIXED: Prevent "Waiting for NaN days"
+            // Prevent "Waiting for NaN days"
             let waitingText = "";
             if (animal.arrived) {
                 const arrival = new Date(animal.arrived + 'T12:00');
                 
-                if (!isNaN(arrival.getTime())) { // Check if valid date
+                if (!isNaN(arrival.getTime())) { 
                     const today = new Date();
                     const diffDays = Math.ceil(Math.abs(today - arrival) / (1000 * 60 * 60 * 24));
                     
-                    if (!isNaN(diffDays)) { // Check if valid number
+                    if (!isNaN(diffDays)) { 
                         waitingText = ` (Waiting for ${diffDays} days)`;
                     }
                 }
             }
 
-            // 🚨 FIXED: Prevent broken images
+            // Prevent broken images
             if (animal.image && typeof animal.image === 'string' && animal.image.trim() !== "") {
                 const img = document.createElement('img');
                 img.src = animal.image;
