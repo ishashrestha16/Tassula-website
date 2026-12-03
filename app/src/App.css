@@ -1,0 +1,23 @@
+/* Tassula ry - Animal listing styles */
+
+.animal-search {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.animal-list {
+    margin-top: 1.5rem;
+}
+
+.animal-card h3 {
+    margin-top: 0;
+}
+
+.animal-card p {
+    margin-bottom: 0.5rem;
+}
+
+footer {
+    border-top: 2px solid var(--accent);
+    margin-top: 2rem;
+}
