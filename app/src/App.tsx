@@ -11,6 +11,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [nextCursor, setNextCursor] = useState<string | undefined>(undefined)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [selectedAnimal, setSelectedAnimal] = useState<Animal | undefined>(undefined)
 
   useEffect(() => {
     async function loadAnimals() {
@@ -28,6 +29,29 @@ function App() {
 
     loadAnimals()
   }, [])
+
+  useEffect(() => {
+    function checkRoute() {
+      const animalId = window.location.hash.replace('#/item/', '')
+
+      if (animalId && animalId !== window.location.hash) {
+        const animal = animals.find(
+          (item) => String(item.id ?? item.name) === animalId
+        )
+
+        setSelectedAnimal(animal)
+      } else {
+        setSelectedAnimal(undefined)
+      }
+    }
+
+    checkRoute()
+    window.addEventListener('hashchange', checkRoute)
+
+    return () => {
+      window.removeEventListener('hashchange', checkRoute)
+    }
+  }, [animals])
 
   async function loadMoreAnimals() {
     if (!nextCursor) return
@@ -58,6 +82,10 @@ function App() {
     return name.includes(searchText) || type.includes(searchText)
   })
 
+  function goBack() {
+    window.location.hash = ''
+  }
+
   return (
     <>
       <header>
@@ -72,54 +100,79 @@ function App() {
       </nav>
 
       <main>
-        <p>Meet our lovely animals waiting for a new home.</p>
+        {selectedAnimal ? (
+          <section className="animal-details">
+            <h2>{selectedAnimal.name}</h2>
 
-        <h2>Find your new companion</h2>
+            <p>
+              Type: {selectedAnimal.species || selectedAnimal.kind || 'Animal'}
+            </p>
 
-        <label htmlFor="animal-search">
-          Search animals by name or type:
-        </label>
+            <p>
+              {selectedAnimal.story || 'Waiting for a loving home.'}
+            </p>
 
-        <input
-          type="search"
-          id="animal-search"
-          placeholder="For example, cat or Pörrö"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+            {selectedAnimal.arrived && (
+              <p>Arrived: {selectedAnimal.arrived}</p>
+            )}
 
-        {loading && <p>Loading animals...</p>}
-
-        {error && <p>{error}</p>}
-
-        {!loading && !error && (
+            <button onClick={goBack}>
+              Back to animals
+            </button>
+          </section>
+        ) : (
           <>
-            <p>Showing {filteredAnimals.length} animals</p>
+            <p>Meet our lovely animals waiting for a new home.</p>
 
-            {filteredAnimals.length > 0 ? (
-              <div className="animal-list">
-                {filteredAnimals.map((animal) => (
-                  <AnimalCard
-                    key={animal.id ?? animal.name}
-                    name={animal.name}
-                    type={animal.species || animal.kind || 'Animal'}
-                    description={animal.story || 'Waiting for a loving home.'}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p>No animals found. Try searching for another name or type.</p>
+            <h2>Find your new companion</h2>
+
+            <label htmlFor="animal-search">
+              Search animals by name or type:
+            </label>
+
+            <input
+              type="search"
+              id="animal-search"
+              placeholder="For example, cat or Pörrö"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {loading && <p>Loading animals...</p>}
+
+            {error && <p>{error}</p>}
+
+            {!loading && !error && (
+              <>
+                <p>Showing {filteredAnimals.length} animals</p>
+
+                {filteredAnimals.length > 0 ? (
+                  <div className="animal-list">
+                    {filteredAnimals.map((animal) => (
+                      <AnimalCard
+                        key={animal.id ?? animal.name}
+                        id={animal.id ?? animal.name}
+                        name={animal.name}
+                        type={animal.species || animal.kind || 'Animal'}
+                        description={animal.story || 'Waiting for a loving home.'}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p>No animals found. Try searching for another name or type.</p>
+                )}
+              </>
+            )}
+
+            {nextCursor && !loading && (
+              <button
+                onClick={loadMoreAnimals}
+                disabled={loadingMore}
+              >
+                {loadingMore ? 'Loading...' : 'Next'}
+              </button>
             )}
           </>
-        )}
-
-        {nextCursor && !loading && (
-          <button
-            onClick={loadMoreAnimals}
-            disabled={loadingMore}
-          >
-            {loadingMore ? 'Loading...' : 'Next'}
-          </button>
         )}
       </main>
 
