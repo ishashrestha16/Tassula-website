@@ -9,12 +9,16 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
+  const [nextCursor, setNextCursor] = useState<string | undefined>(undefined)
+  const [loadingMore, setLoadingMore] = useState(false)
 
   useEffect(() => {
     async function loadAnimals() {
       try {
         const data = await getAnimals()
-        setAnimals(data)
+
+        setAnimals(data.animals)
+        setNextCursor(data.next)
       } catch {
         setError('Sorry, we could not load the animals.')
       } finally {
@@ -24,6 +28,27 @@ function App() {
 
     loadAnimals()
   }, [])
+
+  async function loadMoreAnimals() {
+    if (!nextCursor) return
+
+    try {
+      setLoadingMore(true)
+
+      const data = await getAnimals(nextCursor)
+
+      setAnimals((previousAnimals) => [
+        ...previousAnimals,
+        ...data.animals,
+      ])
+
+      setNextCursor(data.next)
+    } catch {
+      setError('Sorry, we could not load more animals.')
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   const filteredAnimals = animals.filter((animal) => {
     const searchText = search.toLowerCase()
@@ -86,6 +111,15 @@ function App() {
               <p>No animals found. Try searching for another name or type.</p>
             )}
           </>
+        )}
+
+        {nextCursor && !loading && (
+          <button
+            onClick={loadMoreAnimals}
+            disabled={loadingMore}
+          >
+            {loadingMore ? 'Loading...' : 'Next'}
+          </button>
         )}
       </main>
 
