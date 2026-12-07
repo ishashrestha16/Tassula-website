@@ -1,6 +1,38 @@
+
+import { useEffect, useState } from 'react'
+import AnimalCard from './AnimalCard'
+import { getAnimals, type Animal } from './api'
 import './App.css'
 
 function App() {
+  const [animals, setAnimals] = useState<Animal[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    async function loadAnimals() {
+      try {
+        const data = await getAnimals()
+        setAnimals(data)
+      } catch {
+        setError('Sorry, we could not load the animals.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadAnimals()
+  }, [])
+
+  const filteredAnimals = animals.filter((animal) => {
+    const searchText = search.toLowerCase()
+    const name = animal.name.toLowerCase()
+    const type = (animal.species || animal.kind || '').toLowerCase()
+
+    return name.includes(searchText) || type.includes(searchText)
+  })
+
   return (
     <>
       <header>
@@ -26,10 +58,35 @@ function App() {
         <input
           type="search"
           id="animal-search"
-          placeholder="For example, cat or Julie"
+          placeholder="For example, cat or Pörrö"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
         />
 
-        <p>Our animals will appear here soon!</p>
+        {loading && <p>Loading animals...</p>}
+
+        {error && <p>{error}</p>}
+
+        {!loading && !error && (
+          <>
+            <p>Showing {filteredAnimals.length} animals</p>
+
+            {filteredAnimals.length > 0 ? (
+              <div className="animal-list">
+                {filteredAnimals.map((animal) => (
+                  <AnimalCard
+                    key={animal.id ?? animal.name}
+                    name={animal.name}
+                    type={animal.species || animal.kind || 'Animal'}
+                    description={animal.story || 'Waiting for a loving home.'}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p>No animals found. Try searching for another name or type.</p>
+            )}
+          </>
+        )}
       </main>
 
       <footer>
