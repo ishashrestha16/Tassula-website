@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link } from 'react-router-dom';
 import { AnimalCard, type Animal } from './AnimalCard';
 
 const API_BASE = 'https://vectorsigma.org/briefer/api/v1';
 const CUSTOMER = 5;
 const LIMIT = 6;
 
-// We put the List component right here in App.tsx
 function AnimalList() {
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -72,7 +71,7 @@ function AnimalList() {
 
 function App() {
   return (
-    <BrowserRouter basename="/Tassula-website/listing">
+    <HashRouter>
       <div style={{ padding: '1rem' }}>
         <nav style={{ marginBottom: '2rem' }}>
           <Link to="/" style={{ marginRight: '1rem' }}>Home</Link>
@@ -84,7 +83,7 @@ function App() {
           <Route path="/animals" element={<AnimalList />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
