@@ -1,4 +1,3 @@
-// Define the type here to fix the missing './types' error
 export interface Animal {
   id: string | number;
   name?: string;

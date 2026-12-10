@@ -33,10 +33,7 @@ export function AnimalList() {
     fetchAnimals();
   }, []);
 
-  // 1. Loading State
   if (loading) return <p role="status">Loading animals...</p>;
-  
-  // 2. Error State
   if (error) return <p role="alert">Error: {error}</p>;
 
   const filtered = animals.filter(a => {
@@ -58,11 +55,9 @@ export function AnimalList() {
       />
       <p aria-live="polite">Showing {filtered.length} of {animals.length} animals.</p>
       
-      {/* 3. Empty State */}
       {filtered.length === 0 ? (
         <p>No animals match your search.</p>
       ) : (
-        /* 4. Data State */
         <div className="animal-grid" style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
           {filtered.map(animal => (
             <AnimalCard key={animal.id} animal={animal} />
