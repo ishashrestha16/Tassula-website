@@ -59,3 +59,6 @@ I implemented the following E4 features:
 I also connected my E3 search filter to the newly loaded live data, so the search bar still works correctly when the animals are loaded from the API. When I type "cat" or "dog", the list updates immediately and shows the correct count.
 
 **AI assistance:** I used ChatGPT to understand the event loop, write the 429 retry logic, calculate the waiting days, and safely render the API data without null errors or broken images. I tested the page in my browser and confirmed that the loading, error, search, and "waiting days" features work correctly.
+
+## 10. Live Task – Reviews (December)
+I used AI to help implement the new customer reviews section on the front page (index.html). I learned how to fetch the review data from the API, how to generate star ratings dynamically using JavaScript, and how to handle missing names by displaying "Anonymous". I also used AI to figure out how to save the checkbox filter (4- and 5-star reviews) in `localStorage` so it remembers the user's choice after a page reload. Finally, I tested the API error state using `?simulate=500` to ensure the rest of the site remains functional even if the reviews fail to load.
