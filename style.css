@@ -1,28 +1,22 @@
 /* Tassula ry - Shared website styles */
 
-/* Colours, fonts and spacing */
 :root {
     color-scheme: light;
-
     --background: #eef6f4;
     --text: #12343b;
     --accent: #e8742a;
     --surface: #ffffff;
     --focus: #12343b;
-
     --font-heading: "Nunito", sans-serif;
     --font-body: "Open Sans", sans-serif;
-
     --spacing-small: 0.5rem;
     --spacing-medium: 1rem;
     --spacing-large: 2rem;
 }
 
-/* Dark mode */
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
-
         --background: #12343b;
         --text: #eef6f4;
         --accent: #e8742a;
@@ -31,10 +25,7 @@
     }
 }
 
-/* Basic page layout */
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -45,28 +36,17 @@ body {
     line-height: 1.6;
 }
 
-header,
-nav,
-main,
-footer {
+header, nav, main, footer {
     width: 100%;
     max-width: 1100px;
     margin-left: auto;
     margin-right: auto;
 }
 
-header,
-footer {
-    padding: var(--spacing-medium);
-}
+header, footer { padding: var(--spacing-medium); }
+main { padding: var(--spacing-medium); }
 
-main {
-    padding: var(--spacing-medium);
-}
-
-h1,
-h2,
-h3 {
+h1, h2, h3 {
     font-family: var(--font-heading);
     line-height: 1.3;
 }
@@ -83,182 +63,63 @@ nav a {
     color: var(--text);
 }
 
-a {
-    color: var(--text);
-    overflow-wrap: anywhere;
-}
+a { color: var(--text); overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
 
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-input,
-textarea,
-select,
-button {
+input, textarea, select, button {
     max-width: 100%;
     font: inherit;
 }
 
-input,
-textarea,
-select {
+input, textarea, select {
     width: 100%;
     padding: var(--spacing-small);
     margin-bottom: var(--spacing-medium);
 }
 
-textarea {
-    resize: vertical;
-}
+textarea { resize: vertical; }
 
 button {
     padding: var(--spacing-small) var(--spacing-medium);
     cursor: pointer;
 }
 
-/* Visible keyboard focus */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
 
-/* Decorative detail */
-header {
-    border-bottom: 3px solid var(--accent);
-}
+header { border-bottom: 3px solid var(--accent); }
 
-/* Desktop layout */
 @media (min-width: 700px) {
-    body {
-        padding: var(--spacing-large);
-    }
-
-    main {
-        padding: var(--spacing-large);
-    }
-
-    nav {
-        gap: var(--spacing-medium);
-    }
+    body { padding: var(--spacing-large); }
+    main { padding: var(--spacing-large); }
+    nav { gap: var(--spacing-medium); }
 }
 
-/* Desktop layout */
 @media (min-width: 900px) {
     body {
         display: grid;
         grid-template-columns: 220px minmax(0, 1fr);
-        grid-template-areas:
-            "header header"
-            "nav main"
-            "footer footer";
+        grid-template-areas: "header header" "nav main" "footer footer";
         gap: var(--spacing-medium);
         max-width: 1200px;
         margin: 0 auto;
         padding: var(--spacing-large);
     }
-
-    header {
-        grid-area: header;
-    }
-
-    nav {
-        grid-area: nav;
-        flex-direction: column;
-        align-self: start;
-    }
-
-    main {
-        grid-area: main;
-        min-width: 0;
-    }
-
-    footer {
-        grid-area: footer;
-    }
+    header { grid-area: header; }
+    nav { grid-area: nav; flex-direction: column; align-self: start; }
+    main { grid-area: main; min-width: 0; }
+    footer { grid-area: footer; }
 }
 
-/* Desktop layout */
-@media (min-width: 900px) {
-    body {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-        grid-template-areas:
-            "header header"
-            "nav main"
-            "footer footer";
-        gap: var(--spacing-medium);
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: var(--spacing-large);
-    }
-
-    header {
-        grid-area: header;
-    }
-
-    nav {
-        grid-area: nav;
-        flex-direction: column;
-        align-self: start;
-    }
-
-    main {
-        grid-area: main;
-        min-width: 0;
-    }
-
-    footer {
-        grid-area: footer;
-    }
-}
-
-/* Desktop layout */
-@media (min-width: 900px) {
-    body {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-        grid-template-areas:
-            "header header"
-            "nav main"
-            "footer footer";
-        gap: var(--spacing-medium);
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: var(--spacing-large);
-    }
-
-    header {
-        grid-area: header;
-    }
-
-    nav {
-        grid-area: nav;
-        flex-direction: column;
-        align-self: start;
-    }
-
-    main {
-        grid-area: main;
-        min-width: 0;
-    }
-
-    footer {
-        grid-area: footer;
-    }
-}
 .error-message {
     color: #b00020;
     font-weight: bold;
     margin-top: 4px;
     margin-bottom: 12px;
 }
-/* E4 API Image styling */
+
 .animal-card {
     border: 2px solid var(--surface);
     padding: 1rem;
@@ -274,7 +135,37 @@ header {
     border-radius: 8px;
     margin-bottom: 1rem;
 }
-/* Hide the next button by default (replaces inline style) */
-#next-button[hidden] {
-    display: none;
+
+#next-button[hidden] { display: none; }
+
+/* Reviews Styling */
+#reviews {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+}
+
+.review-card {
+    background-color: var(--surface);
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+}
+
+.stars {
+    color: var(--accent);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: var(--spacing-small);
+}
+
+.review-text {
+    font-style: italic;
+    margin: 0 0 var(--spacing-small) 0;
+}
+
+.review-author {
+    font-weight: bold;
+    margin: 0;
 }
