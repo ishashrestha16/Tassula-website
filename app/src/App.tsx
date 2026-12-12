@@ -36,7 +36,7 @@ function AnimalList() {
   // 3 & 4. Empty and Data States
   const animals = data?.items.filter((a: Animal) => !a.adopted) || [];
   
-  const filtered = animals.filter(a => {
+  const filtered = animals.filter((a: Animal) => {
     const term = search.toLowerCase();
     return (a.name?.toLowerCase().includes(term) || 
             a.species?.toLowerCase().includes(term) || 
@@ -59,7 +59,7 @@ function AnimalList() {
         <p>No animals match your search.</p>
       ) : (
         <div className="animal-grid" style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
-          {filtered.map(animal => (
+          {filtered.map((animal: Animal) => (
             <AnimalCard key={animal.id} animal={animal} />
           ))}
         </div>
