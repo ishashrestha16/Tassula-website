@@ -1,40 +1,41 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HashRouter, Routes, Route, Link } from 'react-router-dom';
-import { AnimalCard, type Animal } from './AnimalCard';
-
-const API_BASE = 'https://vectorsigma.org/briefer/api/v1';
-const CUSTOMER = 5;
-const LIMIT = 6;
+import { useQuery } from '@tanstack/react-query';
+import { AnimalCard } from './AnimalCard';
+import { getAnimals, type Animal } from './api';
 
 function AnimalList() {
-  const [animals, setAnimals] = useState<Animal[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState<string>('');
+  const [page, setPage] = useState<number>(1);
 
-  useEffect(() => {
-    async function fetchAnimals() {
-      try {
-        setLoading(true);
-        setError(null);
-        const res = await fetch(`${API_BASE}/items?customer=${CUSTOMER}&limit=${LIMIT}`);
-        if (!res.ok) throw new Error(`Error ${res.status}`);
-        const data = await res.json();
-        const available = (data.items || []).filter((a: Animal) => !a.adopted);
-        setAnimals(available);
-      } catch (err) {
-        if (err instanceof Error) setError(err.message);
-        else setError("An unknown error occurred");
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchAnimals();
-  }, []);
+  // The E6 TanStack Query hook
+  const { data, isPending, isError, error, failureCount, refetch, isFetching } = useQuery({
+    queryKey: ['animals', page],
+    queryFn: () => getAnimals(page),
+  });
 
-  if (loading) return <p role="status">Loading animals...</p>;
-  if (error) return <p role="alert">Error: {error}</p>;
+  // 1. Loading State (with retry message)
+  if (isPending) {
+    return (
+      <p role="status">
+        {failureCount > 0 ? `Busy. Trying again (${failureCount}/3)...` : 'Loading...'}
+      </p>
+    );
+  }
 
+  // 2. Error State (with "Try again" button)
+  if (isError) {
+    return (
+      <div role="alert">
+        <p>Couldn't load the animals. ({error.message})</p>
+        <button onClick={() => refetch()}>Try again</button>
+      </div>
+    );
+  }
+
+  // 3 & 4. Empty and Data States
+  const animals = data?.items.filter((a: Animal) => !a.adopted) || [];
+  
   const filtered = animals.filter(a => {
     const term = search.toLowerCase();
     return (a.name?.toLowerCase().includes(term) || 
@@ -63,6 +64,17 @@ function AnimalList() {
           ))}
         </div>
       )}
+
+      {/* Pagination button to ensure all items are reachable */}
+      <div style={{ marginTop: '2rem', textAlign: 'center' }}>
+        <button 
+          onClick={() => setPage(p => p + 1)} 
+          disabled={isFetching || !data?.next}
+          style={{ padding: '0.5rem 1rem', cursor: 'pointer' }}
+        >
+          {isFetching ? 'Loading...' : 'Load more animals'}
+        </button>
+      </div>
     </section>
   );
 }
