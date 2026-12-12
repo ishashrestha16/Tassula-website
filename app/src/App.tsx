@@ -18,9 +18,7 @@ function AnimalList() {
         setLoading(true);
         setError(null);
         const res = await fetch(`${API_BASE}/items?customer=${CUSTOMER}&limit=${LIMIT}`);
-        
         if (!res.ok) throw new Error(`Error ${res.status}`);
-        
         const data = await res.json();
         const available = (data.items || []).filter((a: Animal) => !a.adopted);
         setAnimals(available);
